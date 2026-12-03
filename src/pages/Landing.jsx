@@ -8,10 +8,11 @@ import LandingButton from '../components/landing/LandingButton';
 import { IDIOMAS, TEXTOS } from '../components/landing/textos';
 import { SelectorIdioma, useIdioma } from '../i18n';
 import logoMalka from '../assets/logo-malka-positivo.png';
-import fotoWally from '../assets/landing/staff/wally.jpg';
-import fotoMati from '../assets/landing/staff/mati.jpg';
-import fotoBrian from '../assets/landing/staff/brian.jpg';
-import fotoCaro from '../assets/landing/staff/caro.jpg';
+import fotoWally from '../assets/landing/staff/wally.png';
+import fotoMati from '../assets/landing/staff/mati.png';
+import fotoBrian from '../assets/landing/staff/brian.png';
+import fotoCaro from '../assets/landing/staff/caro.png';
+import StaffCirculos from '../components/landing/StaffCirculos';
 
 /**
  * La landing como plano de la casa.
@@ -76,10 +77,10 @@ const PROPUESTAS = ['judaismo', 'actividades', 'coworking', 'asaditos', 'huerta'
    recortadas al mismo alto y a la misma proporción: cuatro retratos con encuadres
    distintos se leen como cuatro fichas prestadas de otro lado. */
 const STAFF = [
-  { nombre: 'Wally Liebhaber', rol: 'direccion', foto: fotoWally },
-  { nombre: 'Rab Mati Bomse', rol: 'direccion', foto: fotoMati },
-  { nombre: 'Sem. Brian Bruh', rol: 'direccion', foto: fotoBrian },
-  { nombre: 'Caro Weber', rol: 'asistente', foto: fotoCaro },
+  { id: 'wally', nombre: 'Wally Liebhaber', rol: 'direccion', foto: fotoWally },
+  { id: 'mati', nombre: 'Rab Mati Bomse', rol: 'direccion', foto: fotoMati },
+  { id: 'brian', nombre: 'Sem. Brian Bruh', rol: 'direccion', foto: fotoBrian },
+  { id: 'caro', nombre: 'Caro Weber', rol: 'asistente', foto: fotoCaro },
 ];
 
 /* Los datos de la casa. Los que se pueden abrir, se abren. `dato` es fijo en
@@ -943,34 +944,7 @@ const Landing = () => {
                 {t.ui.staffTexto}
               </p>
 
-              <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
-                {STAFF.map((persona) => (
-                  <li key={persona.nombre} className="group">
-                    {/* La foto arranca en verde de la casa y se pone a color
-                        cuando la mirás. Es toda la interacción que pide una
-                        ficha de equipo: que responda, no que haga un show. */}
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card bg-primary-100">
-                      <img
-                        src={persona.foto}
-                        alt={persona.nombre}
-                        loading="lazy"
-                        /* El tirado al verde sólo donde hay mouse: en un teléfono no hay
-                            hover que lo devuelva a color, y quedarían cuatro
-                            fotos apagadas para siempre. */
-                        className="h-full w-full object-cover transition-all duration-cinematic ease-standard [@media(hover:hover)]:grayscale-[0.55] group-hover:scale-[1.04] group-hover:grayscale-0 motion-reduce:transition-none"
-                      />
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0 bg-primary/25 opacity-0 mix-blend-multiply transition-opacity duration-cinematic [@media(hover:hover)]:opacity-100 group-hover:opacity-0"
-                      />
-                    </div>
-                    <p className="mt-3 font-semibold leading-tight text-ink transition-colors duration-base group-hover:text-primary-700">
-                      {persona.nombre}
-                    </p>
-                    <p className="text-sm text-ink-muted">{t.roles[persona.rol]}</p>
-                  </li>
-                ))}
-              </ul>
+              <StaffCirculos staff={STAFF} t={t} />
             </section>
 
             {/* ---- Sumarse ---- */}

@@ -70,6 +70,7 @@ export const TEXTOS = {
       },
     ],
     roles: { direccion: 'Dirección', asistente: 'Asistente de Dirección' },
+    saludos: { wally: '¡Bienvenidos!', mati: '¡Shalom!', brian: '¿Primera vez? ¡Vení!', caro: '¡Te esperamos!' },
     contacto: {
       donde: 'Dónde',
       cuando: 'Cuándo',
@@ -177,6 +178,7 @@ export const TEXTOS = {
       },
     ],
     roles: { direccion: 'Leadership', asistente: 'Leadership Assistant' },
+    saludos: { wally: 'Welcome!', mati: 'Shalom!', brian: 'First time? Come in!', caro: 'We’re waiting for you!' },
     contacto: {
       donde: 'Where',
       cuando: 'When',
@@ -284,6 +286,7 @@ export const TEXTOS = {
       },
     ],
     roles: { direccion: 'הנהלה', asistente: 'עוזרת הנהלה' },
+    saludos: { wally: 'ברוכים הבאים!', mati: 'שלום!', brian: 'פעם ראשונה? בואו!', caro: 'מחכים לכם!' },
     contacto: {
       donde: 'איפה',
       cuando: 'מתי',
