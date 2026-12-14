@@ -132,14 +132,28 @@ const Select = ({
     const onPointerDown = (e) => {
       if (!rootRef.current?.contains(e.target)) close(false);
     };
+    /* En el teléfono, el buscador enfocado abre el teclado: el teclado achica
+       la ventana y el navegador desplaza la página para mostrar el campo.
+       Ninguna de las dos cosas la hizo la persona, y si cierran la lista
+       ésta se abre y se cierra sola (pasaba con Nacionalidad). Mientras se
+       escribe en el buscador, el scroll no cierra; y un cambio de tamaño
+       sólo cierra si cambió el ancho (girar el teléfono, achicar la ventana),
+       no el alto. */
+    const escribiendo = () => searchRef.current && document.activeElement === searchRef.current;
     // capture: cierra aunque el scroll ocurra en un contenedor interno.
     const onScroll = (e) => {
+      if (escribiendo()) return;
       if (!rootRef.current?.contains(e.target)) close(false);
     };
 
     // Referencia con nombre: una flecha inline no se puede desenganchar
     // después, y el listener queda colgado para siempre.
-    const onResize = () => close(false);
+    let ancho = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === ancho) return;
+      ancho = window.innerWidth;
+      close(false);
+    };
 
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('touchstart', onPointerDown);
